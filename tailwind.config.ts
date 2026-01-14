@@ -8,11 +8,18 @@ export default {
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    container: {
+      center: true,
+      padding: '2rem',
+      screens: {
+        '2xl': '1400px',
+      },
+    },
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
-        code: ['monospace'],
+        body: ['"PT Sans"', 'sans-serif'],
+        headline: ['"Playfair Display"', 'serif'],
+        logo: ['"Great Vibes"', 'cursive'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -88,10 +95,33 @@ export default {
             height: '0',
           },
         },
+        'background-pan': {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
+        },
+        'fade-in-up': {
+            '0%': { opacity: '0', transform: 'translateY(20px)' },
+            '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        glow: {
+            '0%, 100%': { filter: 'drop-shadow(0 0 5px hsl(var(--primary) / 0.8)) drop-shadow(0 0 10px hsl(var(--primary) / 0.6))' },
+            '50%': { filter: 'drop-shadow(0 0 20px hsl(var(--primary) / 1)) drop-shadow(0 0 30px hsl(var(--primary) / 0.8))' },
+        },
+        'fly-kite': {
+            '0%': { transform: 'translate(-20%, 120%) rotate(-25deg)', opacity: '0.8' },
+            '25%': { transform: 'translate(40%, -30%) rotate(15deg)', opacity: '1' },
+            '50%': { transform: 'translate(120%, 40%) rotate(5deg)', opacity: '0.9' },
+            '75%': { transform: 'translate(50%, 110%) rotate(-20deg)', opacity: '1' },
+            '100%': { transform: 'translate(-20%, 120%) rotate(-25deg)', opacity: '0.8' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'background-pan': 'background-pan 15s ease infinite',
+        'fade-in-up': 'fade-in-up 1s ease-out forwards',
+        glow: 'glow 3s ease-in-out infinite',
       },
     },
   },
