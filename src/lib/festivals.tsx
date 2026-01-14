@@ -1,30 +1,28 @@
 'use client';
 
 import { SVGProps } from 'react';
-import { PlaceHolderImages, ImagePlaceholder } from './placeholder-images';
+import { ImagePlaceholder } from './placeholder-images';
 import { BonfireIcon } from '@/components/icons/bonfire-icon';
 import { SunIcon } from '@/components/icons/sun-icon';
 import { KiteIcon } from '@/components/icons/kite-icon';
 import { PongalPotIcon } from '@/components/icons/pongal-pot-icon';
-import { LohriAiAssistant } from '@/components/lohri-ai-assistant';
 import { UttarayanKiteAnimation } from '@/components/uttarayan-kite-animation';
 
 export interface Festival {
   name: string;
   description: string;
-  Icon: (props: SVGProps<SVGSVGElement>) => JSX.Element;
-  image: ImagePlaceholder;
-  SpecialComponent?: () => JSX.Element | null;
+  iconName: string;
+  imageId: string;
+  specialComponentName?: string;
   cardClassName?: string;
 }
 
-export const festivalsData = [
+export const festivalsData: Festival[] = [
   {
     name: 'Lohri',
     description: 'A festival of warmth, celebrating the end of winter with bonfires, songs, and dance.',
     iconName: 'BonfireIcon',
     imageId: 'lohri-bonfire',
-    specialComponentName: 'LohriAiAssistant',
   },
   {
     name: 'Makar Sankranti',
@@ -47,11 +45,10 @@ export const festivalsData = [
   },
 ];
 
-export const festivalComponents = {
+export const festivalComponents: { [key: string]: ((props: SVGProps<SVGSVGElement>) => JSX.Element) | (() => JSX.Element | null) } = {
     BonfireIcon,
     SunIcon,
     KiteIcon,
     PongalPotIcon,
-    LohriAiAssistant,
     UttarayanKiteAnimation,
 };

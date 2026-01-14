@@ -1,13 +1,14 @@
 'use client';
 
 import { FestivalCard } from '@/components/festival-card';
-import { festivalsData, festivalComponents, Festival } from '@/lib/festivals.tsx';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { festivalsData, festivalComponents, Festival } from '@/lib/festivals';
+import { PlaceHolderImages, ImagePlaceholder } from '@/lib/placeholder-images';
+import { SVGProps } from 'react';
 
 export default function Home() {
-    const festivals: Festival[] = festivalsData.map(data => {
-        const Icon = festivalComponents[data.iconName as keyof typeof festivalComponents];
-        const SpecialComponent = data.specialComponentName ? festivalComponents[data.specialComponentName as keyof typeof festivalComponents] : undefined;
+    const festivals = festivalsData.map(data => {
+        const Icon = festivalComponents[data.iconName] as (props: SVGProps<SVGSVGElement>) => JSX.Element;
+        const SpecialComponent = data.specialComponentName ? festivalComponents[data.specialComponentName] as () => JSX.Element | null : undefined;
         const image = PlaceHolderImages.find(img => img.id === data.imageId)!;
 
         return {
@@ -15,6 +16,13 @@ export default function Home() {
             Icon,
             image,
             SpecialComponent,
+        } as {
+            name: string;
+            description: string;
+            Icon: (props: SVGProps<SVGSVGElement>) => JSX.Element;
+            image: ImagePlaceholder;
+            SpecialComponent?: () => JSX.Element | null;
+            cardClassName?: string;
         };
     });
 
@@ -40,7 +48,7 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {festivals.map((festival: Festival, index: number) => (
+            {festivals.map((festival, index: number) => (
               <div key={festival.name} style={{ animation: `fade-in-up ${1.5 + index * 0.2}s ease-out forwards`, opacity: 0 }}>
                 <FestivalCard festival={festival} />
               </div>
