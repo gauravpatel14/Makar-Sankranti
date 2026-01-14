@@ -1,12 +1,17 @@
 'use client';
 
+import { useState } from 'react';
 import { FestivalCard } from '@/components/festival-card';
-import { festivalsData, festivalComponents, Festival } from '@/lib/festivals';
-import { PlaceHolderImages, ImagePlaceholder } from '@/lib/placeholder-images';
+import { festivalsData, festivalComponents } from '@/lib/festivals';
+import type { Festival, MappedFestival } from '@/lib/festivals';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { FestivalDetailDialog } from '@/components/festival-detail-dialog';
 import { SVGProps } from 'react';
 
 export default function Home() {
-    const festivals = festivalsData.map(data => {
+    const [selectedFestival, setSelectedFestival] = useState<MappedFestival | null>(null);
+
+    const festivals: MappedFestival[] = festivalsData.map(data => {
         const Icon = festivalComponents[data.iconName] as (props: SVGProps<SVGSVGElement>) => JSX.Element;
         const SpecialComponent = data.specialComponentName ? festivalComponents[data.specialComponentName] as () => JSX.Element | null : undefined;
         const image = PlaceHolderImages.find(img => img.id === data.imageId)!;
@@ -16,15 +21,16 @@ export default function Home() {
             Icon,
             image,
             SpecialComponent,
-        } as {
-            name: string;
-            description: string;
-            Icon: (props: SVGProps<SVGSVGElement>) => JSX.Element;
-            image: ImagePlaceholder;
-            SpecialComponent?: () => JSX.Element | null;
-            cardClassName?: string;
         };
     });
+
+    const handleFestivalClick = (festival: MappedFestival) => {
+        setSelectedFestival(festival);
+    };
+
+    const handleCloseDialog = () => {
+        setSelectedFestival(null);
+    };
 
   return (
     <>
@@ -50,12 +56,20 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {festivals.map((festival, index: number) => (
               <div key={festival.name} style={{ animation: `fade-in-up ${1.5 + index * 0.2}s ease-out forwards`, opacity: 0 }}>
-                <FestivalCard festival={festival} />
+                <FestivalCard festival={festival} onClick={() => handleFestivalClick(festival)} />
               </div>
             ))}
           </div>
         </div>
       </section>
+      
+      {selectedFestival && (
+        <FestivalDetailDialog
+          festival={selectedFestival}
+          isOpen={!!selectedFestival}
+          onClose={handleCloseDialog}
+        />
+      )}
     </>
   );
 }

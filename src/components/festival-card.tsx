@@ -7,14 +7,17 @@ import type { Festival } from '@/lib/festivals';
 
 interface FestivalCardProps {
   festival: Festival;
+  onClick: () => void;
 }
 
-export function FestivalCard({ festival }: FestivalCardProps) {
+export function FestivalCard({ festival, onClick }: FestivalCardProps) {
   const { name, description, Icon, image, SpecialComponent, cardClassName } = festival;
 
   return (
-    <Card className={cn(
-      "group relative h-[500px] w-full overflow-hidden rounded-xl border-2 border-transparent transition-all duration-300 ease-in-out hover:border-primary hover:shadow-2xl hover:-translate-y-2",
+    <Card 
+      onClick={onClick}
+      className={cn(
+      "group relative h-[500px] w-full overflow-hidden rounded-xl border-2 border-transparent transition-all duration-300 ease-in-out hover:border-primary hover:shadow-2xl hover:-translate-y-2 cursor-pointer",
       cardClassName
     )}>
       <Image
