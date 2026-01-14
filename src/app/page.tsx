@@ -1,5 +1,7 @@
+'use client';
+
 import { FestivalCard } from '@/components/festival-card';
-import { festivals, Festival } from '@/lib/festivals';
+import { festivals, Festival } from '@/lib/festivals.tsx';
 
 export default function Home() {
   return (

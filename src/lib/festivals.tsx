@@ -1,3 +1,5 @@
+'use client';
+
 import { SVGProps } from 'react';
 import { PlaceHolderImages, ImagePlaceholder } from './placeholder-images';
 import { BonfireIcon } from '@/components/icons/bonfire-icon';
