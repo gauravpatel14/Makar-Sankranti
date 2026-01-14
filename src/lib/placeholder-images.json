@@ -20,9 +20,9 @@
     },
     {
       "id": "pongal-harvest",
-      "description": "A traditional Pongal dish served in a clay pot.",
-      "imageUrl": "https://images.unsplash.com/photo-1643152661555-e4d00fac35b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb25nYWwlMjBmb29kfGVufDB8fHx8MTc2ODM5MjMwMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "pongal food"
+      "description": "A colorful illustration celebrating the Pongal festival.",
+      "imageUrl": "https://storage.googleapis.com/stabl-aec21.appspot.com/stabl-public/images/pongal.png",
+      "imageHint": "pongal festival"
     }
   ]
 }
