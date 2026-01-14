@@ -1,9 +1,23 @@
 'use client';
 
 import { FestivalCard } from '@/components/festival-card';
-import { festivals, Festival } from '@/lib/festivals.tsx';
+import { festivalsData, festivalComponents, Festival } from '@/lib/festivals.tsx';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function Home() {
+    const festivals: Festival[] = festivalsData.map(data => {
+        const Icon = festivalComponents[data.iconName as keyof typeof festivalComponents];
+        const SpecialComponent = data.specialComponentName ? festivalComponents[data.specialComponentName as keyof typeof festivalComponents] : undefined;
+        const image = PlaceHolderImages.find(img => img.id === data.imageId)!;
+
+        return {
+            ...data,
+            Icon,
+            image,
+            SpecialComponent,
+        };
+    });
+
   return (
     <>
       <section className="relative flex h-[calc(100vh-80px)] w-full flex-col items-center justify-center overflow-hidden text-center">

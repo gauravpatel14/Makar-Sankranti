@@ -18,31 +18,40 @@ export interface Festival {
   cardClassName?: string;
 }
 
-export const festivals: Festival[] = [
+export const festivalsData = [
   {
     name: 'Lohri',
     description: 'A festival of warmth, celebrating the end of winter with bonfires, songs, and dance.',
-    Icon: BonfireIcon,
-    image: PlaceHolderImages.find(img => img.id === 'lohri-bonfire')!,
-    SpecialComponent: () => <div className="absolute bottom-28 left-6 right-6"><LohriAiAssistant /></div>,
+    iconName: 'BonfireIcon',
+    imageId: 'lohri-bonfire',
+    specialComponentName: 'LohriAiAssistant',
   },
   {
     name: 'Makar Sankranti',
     description: 'Dedicated to the Sun God, celebrated with sesame sweets and new beginnings.',
-    Icon: SunIcon,
-    image: PlaceHolderImages.find(img => img.id === 'sankranti-sweets')!,
+    iconName: 'SunIcon',
+    imageId: 'sankranti-sweets',
   },
   {
     name: 'Uttarayan',
     description: 'The sky fills with colorful kites, symbolizing spirits reaching for the heavens.',
-    Icon: KiteIcon,
-    image: PlaceHolderImages.find(img => img.id === 'uttarayan-kites')!,
-    SpecialComponent: UttarayanKiteAnimation,
+    iconName: 'KiteIcon',
+    imageId: 'uttarayan-kites',
+    specialComponentName: 'UttarayanKiteAnimation',
   },
   {
     name: 'Pongal',
-    description: 'A harvest festival of gratitude, marked by the cooking of the new rice in a clay pot.',
-    Icon: PongalPotIcon,
-    image: PlaceHolderImages.find(img => img.id === 'pongal-harvest')!,
+    description: 'A harvest festival of gratitude, marked by the cooking of the new rice.',
+    iconName: 'PongalPotIcon',
+    imageId: 'pongal-harvest',
   },
 ];
+
+export const festivalComponents = {
+    BonfireIcon,
+    SunIcon,
+    KiteIcon,
+    PongalPotIcon,
+    LohriAiAssistant,
+    UttarayanKiteAnimation,
+};
